@@ -1,69 +1,30 @@
-import { useState } from 'react'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { Layout } from '@/components/layout/Layout'
+import { Home } from '@/pages/Home'
+import { Introduction } from '@/pages/docs/Introduction'
+import { Installation } from '@/pages/docs/Installation'
+import { QuickStart } from '@/pages/docs/QuickStart'
+import { Configuration } from '@/pages/docs/Configuration'
+import { ApiReference } from '@/pages/docs/ApiReference'
+import { Examples } from '@/pages/Examples'
+import { Playground } from '@/pages/Playground'
 
 function App() {
   return (
-    <div className="min-h-screen bg-background">
-      <header className="border-b">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <h1 className="text-2xl font-bold">ToastKeeper</h1>
-          <nav className="flex gap-4">
-            <a href="/docs" className="text-sm text-muted-foreground hover:text-foreground">
-              Docs
-            </a>
-            <a href="/examples" className="text-sm text-muted-foreground hover:text-foreground">
-              Examples
-            </a>
-            <a href="/playground" className="text-sm text-muted-foreground hover:text-foreground">
-              Playground
-            </a>
-            <a href="https://github.com/ersinkoc/toastkeeper" className="text-sm text-muted-foreground hover:text-foreground">
-              GitHub
-            </a>
-          </nav>
-        </div>
-      </header>
-
-      <main className="container mx-auto px-4 py-16">
-        <div className="text-center max-w-3xl mx-auto">
-          <h2 className="text-5xl font-bold tracking-tight mb-4">
-            Zero-Dependency Toast Notifications
-          </h2>
-          <p className="text-xl text-muted-foreground mb-8">
-            Lightweight, framework-agnostic toast notification library with promise support
-            and custom renderers. Under 3KB with zero runtime dependencies.
-          </p>
-          <div className="flex gap-4 justify-center mb-12">
-            <button className="bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold">
-              Get Started
-            </button>
-            <button className="border border-input px-6 py-3 rounded-lg font-semibold">
-              View on GitHub
-            </button>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6 mt-16">
-            <div className="p-6 border rounded-lg">
-              <h3 className="font-semibold mb-2">🔔 All Types</h3>
-              <p className="text-sm text-muted-foreground">
-                Success, error, warning, info, loading, and custom toasts
-              </p>
-            </div>
-            <div className="p-6 border rounded-lg">
-              <h3 className="font-semibold mb-2">⏳ Promise Support</h3>
-              <p className="text-sm text-muted-foreground">
-                Auto loading → success/error flow for async operations
-              </p>
-            </div>
-            <div className="p-6 border rounded-lg">
-              <h3 className="font-semibold mb-2">📦 Zero Dependencies</h3>
-              <p className="text-sm text-muted-foreground">
-                No runtime dependencies, just pure JavaScript
-              </p>
-            </div>
-          </div>
-        </div>
-      </main>
-    </div>
+    <BrowserRouter>
+      <Layout>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/docs" element={<Introduction />} />
+          <Route path="/docs/installation" element={<Installation />} />
+          <Route path="/docs/quick-start" element={<QuickStart />} />
+          <Route path="/docs/configuration" element={<Configuration />} />
+          <Route path="/docs/api" element={<ApiReference />} />
+          <Route path="/examples" element={<Examples />} />
+          <Route path="/playground" element={<Playground />} />
+        </Routes>
+      </Layout>
+    </BrowserRouter>
   )
 }
 

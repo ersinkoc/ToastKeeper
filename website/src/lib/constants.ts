@@ -1,0 +1,7 @@
+export const PACKAGE_NAME = '@oxog/toastkeeper'
+export const GITHUB_REPO = 'ersinkoc/toastkeeper'
+export const NPM_PACKAGE = '@oxog/toastkeeper'
+export const VERSION = '1.0.0'
+export const DESCRIPTION = 'Zero-dependency toast notification toolkit with promise support and custom renderers'
+export const DOMAIN = 'toastkeeper.oxog.dev'
+export const SHORT_DESCRIPTION = 'Zero-Dependency Toast Notifications'
