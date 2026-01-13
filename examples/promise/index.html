@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToastKeeper - Promise Example</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    button {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      margin: 0.5rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    button:hover {
+      background: #2563eb;
+    }
+  </style>
+</head>
+<body>
+  <h1>ToastKeeper - Promise Example</h1>
+  <p>Click the buttons below to see promise-based toasts:</p>
+  
+  <div>
+    <button onclick="saveData()">Save Data</button>
+    <button onclick="createUser()">Create User</button>
+    <button onclick="submitForm()">Submit Form</button>
+    <button onclick="failOperation()">Fail Operation</button>
+  </div>
+
+  <script type="module">
+    import { createToaster } from '../../dist/index.js'
+    
+    const toaster = createToaster()
+    
+    // Simulate API call
+    const saveData = () => {
+      toaster.promise(
+        fakeApiCall('Data saved successfully'),
+        {
+          loading: 'Saving data...',
+          success: 'Data saved!',
+          error: 'Failed to save data'
+        }
+      )
+    }
+    
+    const createUser = () => {
+      const userData = { name: 'John Doe', email: 'john@example.com' }
+      
+      toaster.promise(
+        fakeApiCall(userData),
+        {
+          loading: 'Creating user...',
+          success: (user) => `User ${user.name} created!`,
+          error: (err) => `Error: ${err.message}`
+        }
+      )
+    }
+    
+    const submitForm = () => {
+      toaster.promise(
+        fakeApiCall({ orderId: '12345' }),
+        {
+          loading: {
+            title: 'Submitting',
+            message: 'Please wait...'
+          },
+          success: (result) => ({
+            title: 'Success!',
+            message: `Order #${result.orderId} placed`,
+            duration: 5000
+          }),
+          error: (err) => ({
+            title: 'Submission Failed',
+            message: err.message,
+            duration: 0
+          })
+        },
+        {
+          position: 'bottom-center'
+        }
+      )
+    }
+    
+    const failOperation = () => {
+      toaster.promise(
+        fakeApiCall(null, true),
+        {
+          loading: 'Processing...',
+          success: 'Success!',
+          error: 'Operation failed'
+        }
+      )
+    }
+    
+    // Fake API simulation
+    function fakeApiCall(data, shouldFail = false) {
+      return new Promise((resolve, reject) => {
+        setTimeout(() => {
+          if (shouldFail) {
+            reject(new Error('Something went wrong'))
+          } else {
+            resolve(data)
+          }
+        }, 2000)
+      })
+    }
+  </script>
+</body>
+</html>

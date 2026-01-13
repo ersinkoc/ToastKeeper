@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToastKeeper - Basic Example</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    button {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      margin: 0.5rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    button:hover {
+      background: #2563eb;
+    }
+    .success { background: #10b981; }
+    .success:hover { background: #059669; }
+    .error { background: #ef4444; }
+    .error:hover { background: #dc2626; }
+    .warning { background: #f59e0b; }
+    .warning:hover { background: #d97706; }
+  </style>
+</head>
+<body>
+  <h1>ToastKeeper - Basic Example</h1>
+  <p>Click the buttons below to see different toast types:</p>
+  
+  <div>
+    <button onclick="showSuccess()">Show Success</button>
+    <button class="error" onclick="showError()">Show Error</button>
+    <button class="warning" onclick="showWarning()">Show Warning</button>
+    <button onclick="showInfo()">Show Info</button>
+    <button onclick="showLoading()">Show Loading</button>
+  </div>
+
+  <script type="module">
+    import { createToaster } from '../../dist/index.js'
+    
+    const toaster = createToaster()
+    
+    window.showSuccess = () => {
+      toaster.success('File saved successfully!')
+    }
+    
+    window.showError = () => {
+      toaster.error('Failed to save file')
+    }
+    
+    window.showWarning = () => {
+      toaster.warning('Your session will expire soon')
+    }
+    
+    window.showInfo = () => {
+      toaster.info('New updates available')
+    }
+    
+    window.showLoading = () => {
+      const id = toaster.loading('Uploading file...')
+      
+      setTimeout(() => {
+        toaster.update(id, {
+          type: 'success',
+          message: 'Upload complete!',
+          duration: 3000
+        })
+      }, 2000)
+    }
+  </script>
+</body>
+</html>

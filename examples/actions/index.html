@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToastKeeper - Actions Example</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    button {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      margin: 0.5rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    button:hover {
+      background: #2563eb;
+    }
+  </style>
+</head>
+<body>
+  <h1>ToastKeeper - Actions Example</h1>
+  <p>Click the buttons below to see toasts with action buttons:</p>
+  
+  <div>
+    <button onclick="archiveEmail()">Archive Email</button>
+    <button onclick="friendRequest()">Friend Request</button>
+    <button onclick="deleteItem()">Delete Item</button>
+  </div>
+
+  <script type="module">
+    import { createToaster } from '../../dist/index.js'
+    
+    const toaster = createToaster()
+    
+    const archiveEmail = () => {
+      toaster.success({
+        message: 'Email archived',
+        action: {
+          label: 'Undo',
+          onClick: (toast) => {
+            restoreEmail()
+            toaster.dismiss(toast.id)
+            toaster.info('Email restored')
+          }
+        }
+      })
+    }
+    
+    const friendRequest = () => {
+      toaster.show({
+        type: 'info',
+        title: 'Friend Request',
+        message: 'John Doe wants to connect',
+        duration: 0,
+        action: [
+          {
+            label: 'Accept',
+            onClick: (toast) => {
+              acceptFriend()
+              toaster.dismiss(toast.id)
+              toaster.success('Friend added!')
+            }
+          },
+          {
+            label: 'Decline',
+            onClick: (toast) => {
+              declineFriend()
+              toaster.dismiss(toast.id)
+            }
+          }
+        ]
+      })
+    }
+    
+    const deleteItem = () => {
+      toaster.warning({
+        title: 'Delete Item?',
+        message: 'This action cannot be undone.',
+        duration: 0,
+        dismissible: false,
+        action: [
+          {
+            label: 'Cancel',
+            onClick: (toast) => toaster.dismiss(toast.id)
+          },
+          {
+            label: 'Delete',
+            onClick: (toast) => {
+              deleteItem()
+              toaster.dismiss(toast.id)
+              toaster.success('Item deleted')
+            }
+          }
+        ]
+      })
+    }
+    
+    function restoreEmail() {
+      console.log('Email restored')
+    }
+    
+    function acceptFriend() {
+      console.log('Friend accepted')
+    }
+    
+    function declineFriend() {
+      console.log('Friend declined')
+    }
+    
+    function deleteItem() {
+      console.log('Item deleted')
+    }
+  </script>
+</body>
+</html>

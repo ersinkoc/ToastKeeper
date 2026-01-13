@@ -1,0 +1,307 @@
+/* ToastKeeper Animations */
+
+/* Slide animations */
+@keyframes slideInDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOutDown {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOutUp {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOutLeft {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* Fade animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Pop animations */
+@keyframes popIn {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes popOut {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+}
+
+/* Enter animation classes */
+.toast-enter-slide-down {
+  animation: slideInDown 0.3s ease-out forwards;
+}
+
+.toast-enter-slide-up {
+  animation: slideInUp 0.3s ease-out forwards;
+}
+
+.toast-enter-slide-left {
+  animation: slideInLeft 0.3s ease-out forwards;
+}
+
+.toast-enter-slide-right {
+  animation: slideInRight 0.3s ease-out forwards;
+}
+
+.toast-enter-fade {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.toast-enter-pop {
+  animation: popIn 0.3s ease-out forwards;
+}
+
+.toast-enter-none {
+  animation: none;
+}
+
+/* Exit animation classes */
+.toast-exit-slide-down {
+  animation: slideOutDown 0.3s ease-in forwards;
+}
+
+.toast-exit-slide-up {
+  animation: slideOutUp 0.3s ease-in forwards;
+}
+
+.toast-exit-slide-left {
+  animation: slideOutLeft 0.3s ease-in forwards;
+}
+
+.toast-exit-slide-right {
+  animation: slideOutRight 0.3s ease-in forwards;
+}
+
+.toast-exit-fade {
+  animation: fadeOut 0.3s ease-in forwards;
+}
+
+.toast-exit-pop {
+  animation: popOut 0.3s ease-in forwards;
+}
+
+.toast-exit-none {
+  animation: none;
+}
+
+/* Active states for animations */
+.toast-enter-active {
+  opacity: 1;
+}
+
+.toast-exit-active {
+  opacity: 0;
+}
+
+/* Progress bar animation */
+@keyframes progress {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
+
+.toast-progress-animated {
+  animation: progress var(--duration, 4000ms) linear forwards;
+}
+
+/* Staggered animation for multiple toasts */
+.toast-container .toast:nth-child(1) {
+  animation-delay: 0ms;
+}
+
+.toast-container .toast:nth-child(2) {
+  animation-delay: 50ms;
+}
+
+.toast-container .toast:nth-child(3) {
+  animation-delay: 100ms;
+}
+
+.toast-container .toast:nth-child(4) {
+  animation-delay: 150ms;
+}
+
+.toast-container .toast:nth-child(5) {
+  animation-delay: 200ms;
+}
+
+/* Expand on hover (Sonner-like) */
+.toast-container[data-expand="true"] .toast {
+  max-height: 56px;
+  overflow: hidden;
+  transition: max-height 0.2s ease-in-out;
+}
+
+.toast-container[data-expand="true"]:hover .toast {
+  max-height: 500px;
+}
+
+/* Loading spinner animation */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.toast-icon-spinning {
+  animation: spin 1s linear infinite;
+}
+
+/* Pulse animation for loading state */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.toast-loading .toast-icon {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .toast-enter-slide-down,
+  .toast-enter-slide-up,
+  .toast-enter-slide-left,
+  .toast-enter-slide-right,
+  .toast-enter-fade,
+  .toast-enter-pop,
+  .toast-exit-slide-down,
+  .toast-exit-slide-up,
+  .toast-exit-slide-left,
+  .toast-exit-slide-right,
+  .toast-exit-fade,
+  .toast-exit-pop {
+    animation: none !important;
+  }
+
+  .toast-progress-animated {
+    animation: none !important;
+  }
+
+  .toast-icon-spinning {
+    animation: none !important;
+  }
+
+  .toast-loading .toast-icon {
+    animation: none !important;
+  }
+}
